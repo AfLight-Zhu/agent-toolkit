@@ -1,0 +1,8 @@
+# 运行时依赖（锁定最低版本，pytest 离线可跑）
+pydantic>=2.5
+pydantic-settings>=2.1
+
+# 开发/测试依赖
+pytest>=8.0
+ruff>=0.5
+mypy>=1.9
