@@ -5,7 +5,13 @@
 
 from __future__ import annotations
 
-from agent_toolkit import create_agent, quick_run
+import sys
+from pathlib import Path
+
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from agent_toolkit import create_agent, quick_run  # noqa: E402
 
 
 def main() -> None:

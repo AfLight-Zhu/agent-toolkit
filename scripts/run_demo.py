@@ -6,8 +6,13 @@
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
 
-from agent_toolkit import create_agent
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from agent_toolkit import create_agent  # noqa: E402
 
 GOALS = [
     "计算 9 乘以 8",

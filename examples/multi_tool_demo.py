@@ -6,11 +6,15 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from pathlib import Path
 
-from agent_toolkit import create_agent
-from agent_toolkit.memory.long_term import LongTermMemory
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from agent_toolkit import create_agent  # noqa: E402
+from agent_toolkit.memory.long_term import LongTermMemory  # noqa: E402
 
 
 def main() -> None:
