@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from ..config import Settings
 from ..core.agent import ReActAgent
+from ..llm import build_llm
 from ..llm.base import LLMProvider
-from ..llm.mock import RuleBasedLLM
 from ..models import AgentResult
 from ..tools.builtin import register_default_tools
 from ..tools.registry import ToolRegistry
@@ -22,10 +22,10 @@ def create_agent(
     registry: ToolRegistry | None = None,
     llm: LLMProvider | None = None,
 ) -> ReActAgent:
-    """创建 Agent；未注入的组件使用本地默认实现（离线可运行）。"""
+    """创建 Agent；未注入的组件按配置装配（默认本地规则 LLM，离线可运行）。"""
     settings = settings or Settings()
     registry = registry or build_default_registry()
-    llm = llm or RuleBasedLLM()
+    llm = llm or build_llm(settings)
     return ReActAgent(llm=llm, registry=registry, settings=settings)
 
 

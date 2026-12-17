@@ -41,7 +41,8 @@ def main() -> None:
         long_memory.persist(path)
         loaded = LongTermMemory(path=path)
         print(f"持久化后重新加载: {len(loaded)} 条")
-        print(f"JSON 片段: {json.dumps(json.loads(Path(path).read_text(encoding='utf-8'))[0], ensure_ascii=False)[:120]} ...")
+        first_record = json.loads(Path(path).read_text(encoding="utf-8"))[0]
+        print(f"JSON 片段: {json.dumps(first_record, ensure_ascii=False)[:120]} ...")
 
 
 if __name__ == "__main__":

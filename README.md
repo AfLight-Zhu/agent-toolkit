@@ -28,7 +28,7 @@
 ## 🚀 快速开始
 
 ```bash
-cd projects/agent-toolkit
+cd agent-toolkit
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 source .venv/bin/activate
@@ -43,9 +43,15 @@ python examples/multi_tool_demo.py
 
 # 离线测试
 python -m pytest -q
+
+# 可选：切换真实 Function Calling（DeepSeek，OpenAI 兼容网关）
+export AGENT_TOOLKIT_LLM_PROVIDER=openai_compatible \
+  AGENT_TOOLKIT_LLM_BASE_URL=https://api.deepseek.com AGENT_TOOLKIT_LLM_MODEL=deepseek-chat \
+  AGENT_TOOLKIT_LLM_API_KEY=sk-你的密钥
+python examples/basic_agent.py        # DeepSeek 决策调用工具 -> 工具执行 -> 汇总回答
 ```
 
-无需 API Key、无需网络。配置从环境变量读取，见 `.env.example` 与 [QUICKSTART.md](docs/QUICKSTART.md)。
+默认无需 API Key、无需网络。配置从环境变量读取，见 `.env.example` 与 [QUICKSTART.md](docs/QUICKSTART.md)。
 
 ## 🏗️ 架构
 
@@ -121,7 +127,7 @@ python -m pytest -q
 
 ```
 ..............................................  [100%]
-46 passed in 0.76s
+53 passed in 0.62s（含 OpenAI 兼容 Function Calling 的 mock 测试）
 ```
 
 覆盖场景：配置校验与环境变量覆盖、类型化异常、Function Calling schema 导出、四个内置工具的正确性与安全边界、注册表重复/缺失、短期滑窗、长期记忆检索与持久化往返、重试/超时/降级、Agent 单工具与多工具收敛、预算守卫、死循环检测、Trace 事件与 API 入口。所有外部调用均为本地 mock，无网络依赖。

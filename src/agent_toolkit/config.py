@@ -22,6 +22,13 @@ class Settings(BaseSettings):
     )
 
     llm_provider: str = Field(default="mock", description="LLM 提供者：mock | openai_compatible")
+    llm_model: str = Field(default="gpt-4o-mini", min_length=1, description="模型名（openai_compatible 时生效）")
+    llm_base_url: str = Field(
+        default="https://api.openai.com/v1", description="OpenAI 兼容网关地址（如 https://api.deepseek.com）"
+    )
+    llm_api_key: str = Field(default="", description="API Key，仅从环境变量/.env 读取，禁止硬编码")
+    llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="采样温度，工具调用建议 0")
+    llm_timeout_seconds: float = Field(default=60.0, gt=0.0, description="单次 LLM 请求超时（秒）")
     max_steps: int = Field(default=10, ge=1, le=100, description="Agent 最大推理步数")
     max_tool_calls: int = Field(default=20, ge=1, le=200, description="单次运行最大工具调用次数")
     timeout_seconds: float = Field(default=30.0, gt=0, description="单次运行总超时（秒）")

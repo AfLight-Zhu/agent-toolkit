@@ -2,6 +2,14 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## 0.4.0 (2026-12-17)
+
+- 新增 `OpenAICompatibleLLM`：基于 OpenAI 兼容 `/chat/completions` 的真实 Function Calling 实现（仅标准库，可接 DeepSeek / OpenAI）。
+- 新增 `build_llm(settings)` 工厂：`llm_provider=openai_compatible` 时校验密钥并装配真实模型，`create_agent()` 自动按配置选择。
+- 配置新增 `llm_model`、`llm_base_url`、`llm_api_key`、`llm_temperature`、`llm_timeout_seconds`（密钥仅从环境变量/.env 读取）。
+- 历史消息序列化为兼容任意网关的文本观察；严格解析 tool_calls 参数 JSON，异常映射为 `LLMError`。
+- 新增 7 个离线测试（mock HTTP），共 53 passed。
+
 ## 0.3.0 (2026-05-18)
 
 - 新增长期结构化记忆（key 索引、标签检索、JSON 持久化）及短期→长期沉淀示例。
